@@ -1,13 +1,19 @@
 import fetch from 'node-fetch';
+import fs from 'fs';
+
+const urls = JSON.parse(fs.readFileSync('endpoints.json', 'utf8'));
 
 async function check(url) {
   try {
+    const start = Date.now();
     const res = await fetch(url);
-    console.log(${url} - Status: );
+    const time = Date.now() - start;
+    console.log([]  -  (ms));
   } catch (err) {
-    console.error(${url} - DOWN);
+    console.error([]  - ❌ DOWN);
   }
 }
 
-check('https://api.github.com');
+console.log('Starting endpoint checks...');
+urls.forEach(check);
 
